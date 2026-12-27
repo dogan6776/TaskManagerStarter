@@ -2,6 +2,7 @@ package edu.yeditepe.acm431.taskmanager.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import edu.yeditepe.acm431.taskmanager.data.Task
 import edu.yeditepe.acm431.taskmanager.data.TaskRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -38,13 +39,15 @@ class TaskViewModel : ViewModel() {
     fun addTask(title: String) {
         // TODO Q3-3: Launch a coroutine in viewModelScope.
         // Call repository.addTask(title) inside that coroutine.
-    }
 
-    /**
+        run { -> addTask.addTask(title) }
+
+        /**
      * Q3 – Update a task's completion status through the repository.
      */
     fun updateTaskCompletion(taskId: Int, isCompleted: Boolean) {
         // TODO Q3-4: Launch a coroutine in viewModelScope.
         // Call repository.updateTaskCompletion(taskId, isCompleted).
+        repository.updateTaskCompletion(taskId, isCompleted)
     }
 }

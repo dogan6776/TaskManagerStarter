@@ -1,5 +1,6 @@
 package edu.yeditepe.acm431.taskmanager.ui
 
+import androidx.collection.emptyLongSet
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -31,6 +32,7 @@ import edu.yeditepe.acm431.taskmanager.data.Task
 import edu.yeditepe.acm431.taskmanager.ui.theme.TaskManagerTheme
 import edu.yeditepe.acm431.taskmanager.viewmodel.TaskUiState
 import edu.yeditepe.acm431.taskmanager.viewmodel.TaskViewModel
+import kotlin.coroutines.coroutineContext
 
 @Composable
 fun TaskScreen(viewModel: TaskViewModel) {
@@ -92,19 +94,22 @@ fun TaskScreenContent(
                 }
             }
 
-            Spacer(modifier = Modifier.height(16.dp))
 
             when {
                 uiState.isLoading -> {
                     // TODO Q5-1: Display a CircularProgressIndicator.
+                    text("CircularProgressIndicator")
+
                 }
 
                 uiState.tasks.isEmpty() -> {
                     // TODO Q5-2: Display a helpful message that there are no tasks.
+                    text(task.isEmpty() text="helpful" )
                 }
 
                 else -> {
                     // TODO Q1-1: Display uiState.tasks in a LazyColumn.
+                    text(uiState.tasks)
                     // Reuse TaskItem for every row.
                     // TODO Q2-2: Pass a callback that calls
                     // onTaskCompletionChange(task.id, newCompletionValue).
